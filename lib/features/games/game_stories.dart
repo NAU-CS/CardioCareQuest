@@ -135,25 +135,29 @@ class GameCatalog {
     GameCategory.diet: ChapterGame(
       id: 'diet_quest',
       title: 'Diet Quest',
-      shortDescription: 'Two chapters on eating for a healthier heart',
+      shortDescription: 'Three chapters on eating for a healthier heart',
       iconData: Icons.restaurant,
       category: GameCategory.diet,
-      chapterIds: ['dash_diet_game', 'salt_sludge'],
+      chapterIds: ['dash_diet_game', 'salt_sludge', 'FoodTruck'],
     ),
     GameCategory.education: ChapterGame(
       id: 'heart_smarts',
       title: 'Heart Smarts',
-      shortDescription: 'Two chapters that make the science stick',
+      shortDescription: 'Three chapters that make the science stick',
       iconData: Icons.school,
       category: GameCategory.education,
-      chapterIds: ['bingo_bash', 'vascular_village'],
+      chapterIds: [
+        'bingo_bash',
+        'vascular_village',
+        'capstone_vascular_village',
+      ],
     ),
     GameCategory.measurements: ChapterGame(
       id: 'measurements',
       title: 'Measurements',
       shortDescription: 'Two chapters that calm you',
       iconData: Icons.school,
-      category: GameCategory.education,
+      category: GameCategory.measurements,
       chapterIds: ['control_daily_checkin', 'while_you_wait'],
     ),
     GameCategory.exercise: ChapterGame(
@@ -161,8 +165,16 @@ class GameCatalog {
       title: 'Exercise',
       shortDescription: 'Two chapters that help you train',
       iconData: Icons.school,
-      category: GameCategory.education,
+      category: GameCategory.exercise,
       chapterIds: ['dog_quest', 'Zombie-chase'],
+    ),
+    GameCategory.medication: ChapterGame(
+      id: 'medication',
+      title: 'Medication',
+      shortDescription: 'Two chapters that remind you to take your medication',
+      iconData: Icons.school,
+      category: GameCategory.medication,
+      chapterIds: ['pill_path', 'BloodPressureBingo'],
     ),
   };
 
@@ -424,6 +436,61 @@ Get your steps in by running from zombies.
       color: '#2d7d6d',
       status: 'active',
       category: GameCategory.exercise,
+    ),
+
+    'FoodTruck': GameStory(
+      id: 'FoodTruck',
+      title: 'Food Truck',
+      shortDescription: 'Prepare Ingredients and Cook Food',
+      narrative: '''
+Rise to success as Food Truck Owner, and learn about eating healthy.
+      ''',
+      medicalContext:
+          "Knowing what food is healthy for you and how to prepare it is important to managing Blood Pressure.",
+      benefits: ['Learn to Eat Healthy', 'Learn to Cook Healthy'],
+      emoji: '🥗',
+      iconData: Icons.food_bank,
+      color: '#2d7d6d',
+      status: 'active',
+      category: GameCategory.diet,
+    ),
+
+    'BloodPressureBingo': GameStory(
+      id: 'BloodPressureBingo',
+      title: 'Blood Pressure Bingo',
+      shortDescription: 'Track your daily activities and get a Bingo!',
+      narrative: '''
+Get Spots on your Bingo Board.
+      ''',
+      medicalContext:
+          "Tracking you healthy activities is important for seeing how you're doing.",
+      benefits: ['Track your health', 'Learn whats important to do daily'],
+      emoji: '💊',
+      iconData: Icons.medication,
+      color: '#2d7d6d',
+      status: 'active',
+      category: GameCategory.medication,
+    ),
+    'capstone_vascular_village': GameStory(
+      id: 'capstone_vascular_village',
+      title: 'Vascular Village Stories',
+      shortDescription: 'Learn about the Village in your body',
+      narrative: '''
+      Your body has to react to what you do all day every day. Peak into your body and see the process!
+      ''',
+      medicalContext:
+          'This game has users play trivia to learn about their body reacting to certain scenarios. This teaches players whats healthy and unhealthy for their body.',
+      benefits: [
+        'Understand complex health concepts',
+        'See impact of lifestyle choices',
+        'Learn about risk factors',
+        'Holistic view of heart health',
+      ],
+      emoji: '🏘️',
+      iconData: Icons.holiday_village,
+      color: '#1b7373',
+      status: 'active',
+      category: GameCategory.education,
     ),
   };
 

@@ -18,6 +18,9 @@ import 'salt_sludge.dart';
 import 'vascular_village_game.dart';
 import 'while_you_wait.dart';
 import 'zombie_chase.dart';
+import 'food_truck_game.dart';
+import 'medication_bingo.dart';
+import 'capstone_vascular_village.dart';
 
 // Opens the right game screen. Unknown ids fall back to "Coming Soon".
 void launchGameStory(BuildContext context, GameStory game) {
@@ -57,6 +60,15 @@ void launchGameStory(BuildContext context, GameStory game) {
       break;
     case 'Zombie-chase':
       screen = const ZombieChaseGame(targetDistance: 500);
+      break;
+    case 'FoodTruck':
+      screen = const FoodTruckGame();
+      break;
+    case 'BloodPressureBingo':
+      screen = const MedicationBingo();
+      break;
+    case 'capstone_vascular_village':
+      screen = const CapstoneVascularVillage();
       break;
   }
   // Capture navigator before the game opens (context may be gone when it closes).

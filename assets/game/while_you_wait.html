@@ -104,7 +104,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://637D0CD9-6182-4ACE-9AF0-B6FB94AB090A// --><tw-storydata name="While You Wait" startnode="2" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="637D0CD9-6182-4ACE-9AF0-B6FB94AB090A" zoom="1" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* { box-sizing: border-box; }
+	<!-- UUID://637D0CD9-6182-4ACE-9AF0-B6FB94AB090A// --><tw-storydata name="While You Wait" startnode="3" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="637D0CD9-6182-4ACE-9AF0-B6FB94AB090A" zoom="1" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* { box-sizing: border-box; }
 
 body {
   font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -152,6 +152,30 @@ body {
   border: 2px solid darkgrey;
 }
 
+.desc {
+  margin: 5px;
+  padding: 5px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18),
+  0px 0px 10px rgba(255, 255, 255, 1);
+  border-radius:12px;
+}
+
+.reminderPopup {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  background: linear-gradient(180deg, #440154 0%, #3b528b 50%, #21918c 100%);
+  border-radius:12px;
+  padding-left: 12px;
+  padding: 10px;
+  margin: 10px;
+  height: auto;
+  width: 340px;
+  max-width: 100%;
+}
+
+#ui-dialog-titlebar {
+    display: none;
+}
+
 .fidgetIcon {
   width: 120px;
   aspect-ratio: 1 / 1;
@@ -185,9 +209,16 @@ body {
   image-rendering: pixelated;
 }
 
-.drums {
-  background:transparent;
-  border: none;
+
+.drums,
+.drums:hover,
+.drums:active,
+.drums:focus,
+.drums:focus-visible {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 .drums:active {
@@ -199,7 +230,7 @@ body {
   position: absolute;
   border-radius: 50%;
   width: 136px;
-  height: 65px;
+  height: 135px;
   top: 47%;
   left: 30%;
 }
@@ -268,24 +299,57 @@ body {
 .bubble {
   border-radius: 32px;
   min-width: 25px;
-  min-height: 25px
+  min-height: 25px;
+  touch-action: none;
 }
 
 /*Light Switch */
 .switch {
-  background-color: darkgrey;
-  height: 10px;
-  width: 10px;
+  background-color: transparent;
+  border: none;
+  width: 100%; 
+  height: 100%; 
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;     /* Centers both horizontally and vertically */
+
   
 }
 
+.switch:hover {
+  background-color: transparent;
+  border: none;
+}
+
+.switch:focus {
+  background-color: transparent;
+  border: none;
+}
+
+.switch:active {
+  background-color: transparent;
+  border: none;
+}
+
+.switch:target {
+  background-color: transparent;
+  border: none;
+}
+
+.switch:focus-visible {
+  background-color: transparent;
+  border: none;
+}
+
 .switchImg {
-  width: 45%;
-  height: 55%;
-  position: absolute;
-  left: 27%;
-  top: 24%;
-  padding: -20px;
+  width: 58%;
+  height: 58%;
+  display: inline;
+  position:absolute;
+  left: auto;
+  margin-left: auto;
+  margin-right: auto;
+  
 }
 
 /*Control Panel */
@@ -369,14 +433,23 @@ body {
 
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "script.js" */
 setup.prevRand = -1
-setup.currentFidget = "drums"
+setup.currentFidget = "switch"
 
 setup.isMouseDown = false;
 setup.light = [0, 0, 0, 0]
+setup.isPointerDown = false;
 
 
 document.addEventListener('mousedown', () => { setup.isMouseDown = true; });
 document.addEventListener('mouseup', () => { setup.isMouseDown = false; });
+
+document.addEventListener('pointerup', () => {
+	setup.isPointerDown = false;
+});
+
+document.addEventListener('pointercancel', () => {
+	setup.isPointerDown = false;
+});
 
 setup.swapFidget = function swapFidget(id) {
 	setup.currentFidget = id
@@ -384,48 +457,34 @@ setup.swapFidget = function swapFidget(id) {
 }
 
 
-/*This function allows for clicking and dragging to pop bubbles */
-setup.bubbleRespondDrag = function bubbleRespond(obj) {
-	if (setup.isMouseDown) {
-		if (obj.id == "popped") {
-			return
-		}
-		let random = setup.prevRand
-		do {
-			random = Math.floor(Math.random() * 7) + 1
-		} while (random == setup.prevRand)
-		setup.prevRand = random
-		SimpleAudio.select(`bub${random}`).play();
-		obj.style.backgroundColor = "white";
-		obj.id = "popped"
-	}
-}
-
 setup.bubbleRespond = function bubbleRespond(obj) {
 	if (obj.id == "popped") {
-		return
+		return;
 	}
-	let random = setup.prevRand
+
+	let random = setup.prevRand;
+
 	do {
-		random = Math.floor(Math.random() * 7) + 1
-	} while (random == setup.prevRand)
-	setup.prevRand = random
+		random = Math.floor(Math.random() * 7) + 1;
+	} while (random == setup.prevRand);
+
+	setup.prevRand = random;
+
 	SimpleAudio.select(`bub${random}`).play();
+
 	obj.style.backgroundColor = "white";
-	obj.id = "popped"
+	obj.id = "popped";
 }
 
 setup.switchRespond = function switchRespond(obj, img) {
 	if (obj.id == "on") {
-		obj.style.backgroundColor = "#2B2B2B";
 		obj.id = "off"
-		img.style.transform = 'scaleY(1)';
+		img.src = '../../img/measurement/switchOff.png'
 		SimpleAudio.select(`off`).stop();
 		SimpleAudio.select(`off`).play();
 	} else {
-		obj.style.backgroundColor = "#5C5C5C";
 		obj.id = "on"
-		img.style.transform = 'scaleY(-1)';
+		img.src = '../../img/measurement/switchOn.png'
 		SimpleAudio.select(`on`).stop();
 		SimpleAudio.select(`on`).play();
 	}
@@ -504,48 +563,78 @@ setup.populateFidget = function populateFidget() {
 	let blankSpace = document.getElementById("blankSpace");
 	let postContainer = document.getElementById("postContainer");
 	let fidgetLabel = document.getElementById("currentFidget");
+	let desc = document.getElementById("desc");
 	container.replaceChildren();
 	postContainer.replaceChildren();
 	container.style.backgroundColor = 'snow'
+	container.style.border = '1px solid black'
 	switch (setup.currentFidget) {
 		case "bubbleWrap":
-			blankSpace.style.height = '0'
+			blankSpace.style.height = '0px'
 			fidgetLabel.textContent = "Bubble Wrap"
+			desc.textContent = "Pop the bubbles"
 			/*Do math here based on size of screen to know how many bubbles to make */
 			for (let i = 0; i < (13 * 12); i++) {
 				let newButton = document.createElement('button');
 				newButton.id = "notPopped"
-				newButton.addEventListener('mouseover', () => setup.bubbleRespondDrag(newButton));
-				newButton.addEventListener('click', () => setup.bubbleRespond(newButton));
 				newButton.classList.add("bubble");
 				container.appendChild(newButton);
 			}
+
+			// Start popping bubbles when the user touches/clicks one
+			container.onpointerdown = (event) => {
+				let bubble = event.target.closest(".bubble");
+
+				if (!bubble) return;
+
+				setup.isPointerDown = true;
+				setup.bubbleRespond(bubble);
+			};
+
+			// Continue popping bubbles while dragging
+			container.onpointermove = (event) => {
+				if (!setup.isPointerDown) return;
+
+				let bubble = document.elementFromPoint(
+					event.clientX,
+					event.clientY
+				);
+
+				bubble = bubble?.closest(".bubble");
+
+				if (bubble && container.contains(bubble)) {
+					setup.bubbleRespond(bubble);
+				}
+			};
 
 			let refreshButton = document.createElement('button');
 			refreshButton.addEventListener('click', () => setup.populateFidget(setup.currentFidget));
 			refreshButton.classList.add("refreshButton");
 			refreshButton.textContent = "Refresh Bubble Wrap"
 			postContainer.appendChild(refreshButton);
-
 			break;
 
 		case "switch":
-			blankSpace.style.height = '1%'
+			blankSpace.style.height = '0%'
+			blankSpace.style.display = 'hidden'
 			container.style.height = '72%'
+			container.style.backgroundColor = "transparent"
+			container.style.border = "none"
 			fidgetLabel.textContent = "Light Switch"
 
 			let newImg = document.createElement('img');
-			newImg.src = "../../img/measurement/switch2.png"
+			newImg.src = "../../img/measurement/switchOn.png"
 			newImg.classList.add("switchImg")
-			newImg.style.transform = 'scaleY(-1)';
 
 			let newButton = document.createElement('button');
 			newButton.addEventListener('click', () => setup.switchRespond(newButton, newImg));
 			newButton.appendChild(newImg)
 			newButton.classList.add("switch");
-			newButton.style.backgroundColor = "#5C5C5C";
 			newButton.id = "on"
+
+
 			container.appendChild(newButton);
+			desc.textContent = "Flip the Switch"
 
 			break;
 
@@ -557,7 +646,6 @@ setup.populateFidget = function populateFidget() {
 			fidgetLabel.textContent = "Control Panel"
 			let newDiv = document.createElement('div');
 			newDiv.classList.add("controlPanel");
-
 
 			let buttonRow = document.createElement('div');
 			buttonRow.classList.add("row");
@@ -602,6 +690,7 @@ setup.populateFidget = function populateFidget() {
 					flipCol.appendChild(newFlip)
 				}
 				flipRow.appendChild(flipCol);
+				desc.textContent = "Flip through the Lights"
 			}
 
 			newDiv.appendChild(lightRow)
@@ -615,6 +704,7 @@ setup.populateFidget = function populateFidget() {
 			blankSpace.style.height = '5%'
 			container.style.height = '50%'
 			fidgetLabel.textContent = "Drum Kit"
+			desc.textContent = "Play the drums"
 			console.log(setup.instruments)
 
 			/*For unique drum parts: bass, hihat, crash, and lowTom */
@@ -628,7 +718,7 @@ setup.populateFidget = function populateFidget() {
 				let newButton = document.createElement('button');
 				newButton.classList.add(setup.instruments[drum], "drums");
 				let newImg = document.createElement('img');
-				newImg.src = "../../img/measurement/drumSnareNoTag.png"
+				newImg.src = "../../img/measurement/snareDrum.png"
 				newButton.appendChild(newImg)
 
 				newButton.addEventListener('click', () => {
@@ -639,7 +729,9 @@ setup.populateFidget = function populateFidget() {
 			break;
 
 		default:
-			console.log(`Something went wrong when populating fidget, given ${setup.currentFidget}`)
+			console.error(`Something went wrong when populating fidget, given ${setup.currentFidget}`)
+			setup.currentFidget = "bubbleWrap"
+			setup.populateFidget()
 	}
 }
 
@@ -651,7 +743,7 @@ setup.createUniqueDrums = function createUniqueDrums(container, which) {
 
 	switch (which) {
 		case "bass":
-			drumImg.src = `../../img/measurement/bassDrum.png`
+			drumImg.src = `../../img/measurement/bassDrum2.png`
 			drum.appendChild(drumImg)
 			break;
 		case "crash":
@@ -663,7 +755,7 @@ setup.createUniqueDrums = function createUniqueDrums(container, which) {
 			drum.appendChild(drumImg)
 			break;
 		case "lowTom":
-			drumImg.src = `../../img/measurement/drumSnare.png`
+			drumImg.src = `../../img/measurement/snareDrum.png`
 			drum.appendChild(drumImg)
 			break;
 
@@ -770,11 +862,19 @@ setup.lightColors = {
   		-4px -4px 10px rgb(238, 130, 238)`, 'violet'],
 
 }</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;run setInterval(setup.updateTimer, 1000)&gt;&gt;
-&lt;&lt;=setup.formattedTime = &quot;02:00&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Home" tags="" position="225,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Time Spent: &lt;span id=&quot;timer&quot;&gt;&lt;&lt;=setup.formattedTime&gt;&gt;&lt;/span&gt;
+&lt;&lt;=setup.formattedTime = &quot;02:00&quot;&gt;&gt;
+&lt;&lt;run  
+  Dialog.setup(&quot;Important Reminder&quot;, &quot;reminderPopup&quot;);
+  Dialog.wiki(`Reminder:\n
+  This game is meant to relax you before you take your blood pressure measurement to get the best reading.\n
+  Please make sure to play the game with the hand that you are NOT going to use for taking your measurement.\n
+  Keep your other hand open, relax, and take calming breaths.`);
+  Dialog.open();&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Home" tags="" position="225,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Time Spent: &lt;span id=&quot;timer&quot;&gt;&lt;&lt;=setup.formattedTime&gt;&gt;&lt;/span&gt;
 &lt;span id=&quot;currentFidget&quot;&gt;Switch&lt;/span&gt;
 &lt;div id=&quot;blankSpace&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;fidgetInterface&quot; id=&quot;container&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;options&quot; id=&quot;postContainer&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;fidgetInterface&quot; id=&quot;container&quot;&gt;&lt;/div&gt;\
+&lt;div class=&quot;desc&quot; id=&quot;desc&quot;&gt;&lt;/div&gt;\
+&lt;div class=&quot;options&quot; id=&quot;postContainer&quot;&gt;&lt;/div&gt;
   &lt;&lt;done&gt;&gt;&lt;&lt;run setup.populateFidget()&gt;&gt;&lt;&lt;/done&gt;&gt;
   &lt;div class=&quot;flButton&quot;&gt; 
     &lt;&lt;button &quot;Fidget Library&quot; &quot;Fidget Library&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -783,7 +883,7 @@ setup.lightColors = {
 Time Spent: &lt;span id=&quot;timer&quot;&gt;&lt;&lt;=setup.formattedTime&gt;&gt;&lt;/span&gt;
   &lt;div class=&quot;library&quot;&gt;
     &lt;&lt;button &quot;&lt;img class=&#39;fidgetIcon&#39; src=&#39;../../img/measurement/bubbleWrap.png&#39;&gt;&quot;&gt;&gt;&lt;&lt;run setup.swapFidget(&quot;bubbleWrap&quot;)&gt;&gt; &lt;&lt;/button&gt;&gt;
-    &lt;&lt;button &quot;&lt;img class=&#39;fidgetIcon&#39; src=&#39;../../img/measurement/lightSwitch.png&#39;&gt;&quot;&gt;&gt;&lt;&lt;run setup.swapFidget(&quot;switch&quot;)&gt;&gt; &lt;&lt;/button&gt;&gt;
+    &lt;&lt;button &quot;&lt;img class=&#39;fidgetIcon&#39; src=&#39;../../img/measurement/switchOn.png&#39;&gt;&quot;&gt;&gt;&lt;&lt;run setup.swapFidget(&quot;switch&quot;)&gt;&gt; &lt;&lt;/button&gt;&gt;
     &lt;&lt;button &quot;&lt;img class=&#39;fidgetIcon&#39; src=&#39;../../img/measurement/controlPanel.png&#39;&gt;&quot;&gt;&gt;&lt;&lt;run setup.swapFidget(&quot;controlPanel&quot;)&gt;&gt; &lt;&lt;/button&gt;&gt;
     &lt;&lt;button &quot;&lt;img class=&#39;fidgetIcon&#39; src=&#39;../../img/measurement/drums.png&#39;&gt;&quot;&gt;&gt;&lt;&lt;run setup.swapFidget(&quot;drums&quot;)&gt;&gt; &lt;&lt;/button&gt;&gt;
   &lt;/div&gt; 

@@ -157,9 +157,32 @@ body {
 }
 
 img {
+  margin: 10px 0px 10px 0px;
+  padding: 55px 20px 20px 20px;
+  border: 2px solid gray;
+  background-color: lavender;
   max-width: 100%;
-  border-radius: 30px;
-  padding: 5px;
+  border-radius: 12px;
+}
+
+button {
+  position: relative;
+  left: 14%;
+  padding: 1px;
+  border-radius: 12px;
+  min-width: 80%;
+  background-color: cornsilk;
+  color: black;
+}
+
+.video {
+  height: 200px;
+  width: 500px;
+  object-fit: cover;
+  object-position: center; /* Adjusts the focal point */
+  border: 2px solid gray;
+  border-radius: 12px;
+  background-color: lavender;
 }
 
 .endImg {
@@ -194,7 +217,8 @@ img {
 .levelList button {
   position: relative;
   left: 14%;
-  padding: 1px;
+  padding: 10px;
+  margin: 1px;
   border-radius: 12px;
   min-width: 80%;
   background-color: cornsilk;
@@ -356,9 +380,10 @@ img {
   pointer-events: none;
   z-index: 2;
   white-space: nowrap;
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript">setup.zombieDist = 20000
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "script.js" */
+setup.zombieDist = 20000
 setup.zombieAmount = 100
-setup.multi = 1
+setup.multi = 50
 setup.gameOver = false
 setup.currentStepGoal = 10
 setup.actualDistance = 0
@@ -366,29 +391,6 @@ setup.exposedExtras = []
 setup.currentFinalExtra = 0
 setup.mode = "easy"
 setup.totalWalked = 0
-
-// window.GameData = {
-// 	// "extras": {
-// 	// 	"Stretch Your Arms": { "reward": -10, "type": "killZombies" },
-// 	// 	"Stretch Your Legs": { "reward": 1, "type": "multi" },
-// 	// 	"Do 10 Jumping Jacks": { "reward": -100, "type": "killZombies" }
-// 	// }
-
-// }
-
-window.GameData = {
-	"extras": {
-		"Walk 100 Steps": { "reward": -1, "type": "killZombies", "requiredSteps": 100, "ogRequiredSteps": 100 },
-		"Walk 800 Steps": { "reward": 1, "type": "multi", "requiredSteps": 800, "ogRequiredSteps": 800 },
-		"Walk 3,000 Steps": { "reward": -10, "type": "killZombies", "requiredSteps": 3000, "ogRequiredSteps": 3000 },
-		"Walk 5,000 Steps": { "reward": -10, "type": "killZombies", "requiredSteps": 5000, "ogRequiredSteps": 5000 },
-		"Walk 8,000 Steps": { "reward": -20, "type": "killZombies", "requiredSteps": 8000, "ogRequiredSteps": 8000 },
-		"Walk 10,000 Steps": { "reward": 1, "type": "multi", "requiredSteps": 10000, "ogRequiredSteps": 10000 },
-		"Walk 12,000 Steps": { "reward": -30, "type": "killZombies", "requiredSteps": 12000, "ogRequiredSteps": 12000 },
-		"Walk 15,000 Steps": { "reward": -30, "type": "killZombies", "requiredSteps": 15000, "ogRequiredSteps": 15000 },
-	}
-
-}
 
 // Sends messages from Twine to Flutter.
 setup.sendFlutterMessage = function (type, extraData = {}) {
@@ -439,7 +441,7 @@ setup.getZombieDistance = function (distance) {
 
 setup.setMode = function setMode(mode) {
 	setup.mode = mode
-	setup.multi = 1
+	setup.multi = 50
 	setup.currentFinalExtra = 0;
 	setup.exposedExtras = []
 	setup.actualDistance = 0
@@ -469,7 +471,7 @@ setup.reset = function reset() {
 	setup.gameOver = false;
 	setup.actualDistance = 0
 
-	setup.multi = 1;
+	setup.multi = 50;
 	setup.currentFinalExtra = 0;
 	setup.totalWalked = 0
 	setup.exposedExtras = []
@@ -595,23 +597,32 @@ setup.beginChase = function beginChase() {
 	switch (setup.mode) {
 		case "easy":
 			/*This sets zombie speed to 102 steps per minute */
+			setup.multi = 1;
+			setup.zombieAmount = 100
 			setup.intervalId = setInterval(setup.decZombieDist, 1000, -1.7);
 			break;
 		case "med":
 			/*This sets zombie speed to 150 steps per minute */
+			setup.multi = 50;
+			setup.zombieAmount = 140
 			setup.intervalId = setInterval(setup.decZombieDist, 1000, -2.5);
 			break;
 		case "hard":
+			setup.multi = 1000;
+			setup.zombieAmount = 200
 			/*This sets zombie speed to 192 steps per minute */
 			setup.intervalId = setInterval(setup.decZombieDist, 1000, -3.2);
 			break;
 		case "impossible":
-			setup.intervalId = setInterval(setup.decZombieDist, 1000, -1000);
+			setup.zombieAmount = 200
+			setup.intervalId = setInterval(setup.decZombieDist, 200, -2000);
 			break;
 		default:
 			console.error(`${setup.mode} is not a mode`)
 	}
 
+	setup.multiText.textContent = setup.multi
+	setup.zombieCntText.textContent = `There are ${setup.zombieAmount} left...`
 	let container = document.getElementById("extras");
 	container.replaceChildren();
 
@@ -772,13 +783,38 @@ setup.updateTotalDistance = function updateTotalDistance() {
 /*
 Useful later:
 	newButton.addEventListener('click', () => setup.respond(name, newButton));
+*/
+/* twine-user-script #2: "variables.js" */
+window.GameData = {
+	"extras": {
+		"Walk 100 Steps": { "reward": -1, "type": "killZombies", "requiredSteps": 100, "ogRequiredSteps": 100 },
+		"Walk 800 Steps": { "reward": 1, "type": "multi", "requiredSteps": 800, "ogRequiredSteps": 800 },
+		"Walk 3,000 Steps": { "reward": -10, "type": "killZombies", "requiredSteps": 3000, "ogRequiredSteps": 3000 },
+		"Walk 5,000 Steps": { "reward": -10, "type": "killZombies", "requiredSteps": 5000, "ogRequiredSteps": 5000 },
+		"Walk 8,000 Steps": { "reward": -20, "type": "killZombies", "requiredSteps": 8000, "ogRequiredSteps": 8000 },
+		"Walk 10,000 Steps": { "reward": 1, "type": "multi", "requiredSteps": 10000, "ogRequiredSteps": 10000 },
+		"Walk 12,000 Steps": { "reward": -30, "type": "killZombies", "requiredSteps": 12000, "ogRequiredSteps": 12000 },
+		"Walk 15,000 Steps": { "reward": -30, "type": "killZombies", "requiredSteps": 15000, "ogRequiredSteps": 15000 },
+		"Walk 18,000 Steps": { "reward": -20, "type": "killZombies", "requiredSteps": 18000, "ogRequiredSteps": 18000 },
+		"Walk 21,000 Steps": { "reward": -20, "type": "killZombies", "requiredSteps": 22000, "ogRequiredSteps": 22000 },
+		"Walk 24,000 Steps": { "reward": -20, "type": "killZombies", "requiredSteps": 24000, "ogRequiredSteps": 24000 },
+		"Walk 26,000 Steps": { "reward": -40, "type": "killZombies", "requiredSteps": 26000, "ogRequiredSteps": 26000 }
+	}
+}
+
+/*
+Win at 100 zombies:
+At milestone 15,000, the user would have walked 7,116 steps, which is the minimum for a healthy daily step count 
+Win at 140 zombies:
+At milestone 21,000, the user would have walked 9,116 steps, which is just under whats considered "active"
+Win at 200 zombies:
+At milestone 26,000, the user would have walked 10,783 steps, which is considered active 
 */</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100"></tw-passagedata><tw-passagedata pid="2" name="Home" tags="" position="225,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Zombies are Stopped.
-  &lt;img src=&quot;../../img/exercise/zombies.png&quot;&gt;
+&lt;img src=&quot;../../img/exercise/stillFrame.png&quot;&gt;
   &lt;div class=&quot;mainTab&quot;&gt; &lt;div class=&quot;progress-container&quot; id=&quot;bar&quot;&gt;&lt;div class=&quot;progress-fill totalBarFill&quot;&gt; &lt;/div&gt;&lt;/div&gt;\
     &lt;span id=&quot;zombieDist&quot;&gt;&lt;/span&gt;
-
       &lt;div class=&quot;levelContainer&quot;&gt;
-        &lt;div class=&quot;levelList&quot;&gt; Begin the Chase:
+        &lt;div class=&quot;levelList&quot;&gt; Begin the Chase:\
           &lt;&lt;button &quot;Easy&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;easy&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;
           &lt;&lt;button &quot;Medium&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;med&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;
           &lt;&lt;button &quot;Hard&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;hard&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;
@@ -792,11 +828,16 @@ Useful later:
 
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Chase" tags="" position="350,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Step Power: &lt;span id=&quot;multi&quot;&gt;&lt;/span&gt;
-  &lt;img src=&quot;../../img/exercise/zombies.png&quot; class=&quot;zombies&quot;&gt;
+  &lt;video autoplay loop muted playsinline class=&quot;video&quot;&gt;\
+  /*IMPORTANT: This currently has not been tested on an Iphone, safari does not support webm.\
+  To fix, use an iMac to produce an HEVC (with alpha) file and add to the sources here.*/\
+    &lt;source src=&quot;../../img/exercise/zombies.webm&quot; type=&quot;video/mp4&quot;&gt;\
+    Your browser does not support the video tag.\
+  &lt;/video&gt;\
   &lt;div class=&quot;progress-container totalBar&quot; id=&quot;bar&quot;&gt;&lt;div class=&quot;progress-fill totalBarFill&quot;&gt; &lt;/div&gt;&lt;/div&gt;\
   &lt;span id=&quot;zombieDist&quot;&gt;&lt;/span&gt;
   &lt;span id=&quot;yourDist&quot;&gt;You&#39;ve Walked &lt;&lt;=setup.totalWalked&gt;&gt; Steps!&lt;/span&gt;
-  &lt;span id=&quot;zombieCnt&quot;&gt;&lt;/span&gt;&lt;div class=&quot;mainTab&quot;&gt; /* &lt;&lt;button &quot;Run!&quot; &gt;&gt;&lt;&lt;run setup.incZombieDist(1)&gt;&gt;&lt;&lt;/button&gt;&gt; */
+  &lt;span id=&quot;zombieCnt&quot;&gt;&lt;/span&gt;&lt;div class=&quot;mainTab&quot;&gt; &lt;&lt;button &quot;Run!&quot; &gt;&gt; &lt;&lt;run setup.incZombieDist(1)&gt;&gt;&lt;&lt;/button&gt;&gt;\
   &lt;div class=&quot;extras&quot; id=&quot;extras&quot;&gt;Extras&lt;/div&gt;
   &lt;button data-passage=&quot;Home&quot; class=&quot;return&quot; onclick=&quot;SugarCube.setup.stopChase()&quot;&gt;Return&lt;/button&gt;
   &lt;&lt;done&gt;&gt;&lt;&lt;run setup.startChase() &gt;&gt;&lt;&lt;/done&gt;&gt;
@@ -806,14 +847,14 @@ Useful later:
   
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="You Win" tags="" position="475,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Congratulations!
-&lt;img src=&quot;&quot; class=&quot;endImg&quot;&gt;
+&lt;img src=&quot;../../img/exercise/winZombie.webp&quot; class=&quot;endImg&quot;&gt;
 Feel free to play again at a different difficulty, and keep on going!
 You travelled: &lt;&lt;=setup.actualDistance&gt;&gt; steps
 &lt;div id=&quot;blankSpace&quot;&gt;&lt;/div&gt;
 
 &lt;&lt;button &quot;Go Again!&quot; &quot;Home&quot;&gt;&gt;&lt;&lt;run setup.reset()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="You Lose" tags="" position="600,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;The Zombies caught you...
-&lt;img src=&quot;&quot; class=&quot;endImg&quot;&gt;
+&lt;img src=&quot;../../img/exercise/DefeatZombie.webp&quot; class=&quot;endImg&quot;&gt;
 But don&#39;t worry! You can always try again.
 You travelled: &lt;&lt;=setup.actualDistance&gt;&gt; steps
 &lt;div id=&quot;blankSpace&quot;&gt;&lt;/div&gt;

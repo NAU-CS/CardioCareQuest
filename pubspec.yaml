@@ -85,6 +85,9 @@ flutter:
     - assets/game/quiet_landscape.html
     - assets/game/while_you_wait.html
     - assets/game/Zombie-chase.html
+    - assets/game/FoodTruck.html
+    - assets/game/BloodPressureBingo.html
+    - assets/game/capstone_vascular_village.html
     # Engine shell (SugarCube + shared stylesheet, passages stripped) that
     # custom_twine_builder.dart fills in at runtime to play user-made story games.
     - assets/game/custom_game_template.html
@@ -96,6 +99,7 @@ flutter:
     - img/
     - img/measurement/
     - img/exercise/
+    - img/diet/
     # Twine source for the short intro story shown before each factor's games.
     # Loaded at runtime and spliced into custom_game_template.html.
     - assets/game-src/intro/
