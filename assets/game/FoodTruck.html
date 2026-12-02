@@ -104,8 +104,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://EFD451B8-46CF-4200-86B0-31CAA585B034// --><tw-storydata name="Food Truck Game" startnode="3" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="EFD451B8-46CF-4200-86B0-31CAA585B034" zoom="1" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
+	<!-- UUID://EFD451B8-46CF-4200-86B0-31CAA585B034// --><tw-storydata name="Food Truck Game" startnode="4" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="EFD451B8-46CF-4200-86B0-31CAA585B034" zoom="1" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
   box-sizing: border-box;
+}
+
+:root {
+  --surface: #fff;
+  --ink: #1a1a1a;
+  --deep-ink: #0d1b2a;
+  --control-ink: #123;
+  --mint: #a8ffdb;
+  --green: #00f187;
 }
 
 body {
@@ -120,6 +129,7 @@ body {
 }
 
 #story {
+  position: relative;
   margin: 0 auto;
   max-width: 380px;
   padding: 0;
@@ -129,7 +139,7 @@ body {
 .phone {
   background: linear-gradient(180deg, #440154 0%, #3b528b 50%, #21918c 100%);
   border-radius: 32px;
-  padding: 25px;
+  padding: 25px 25px 76px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
   color: white;
@@ -142,14 +152,30 @@ body {
 }
 
 .phone:not(.start-screen) {
-  background-color: #0d1b2a;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
-    url("../../img/diet/FoodTruckBG.jpeg"),
-    linear-gradient(180deg, #440154 0%, #3b528b 50%, #21918c 100%);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  isolation: isolate;
+  background: transparent;
+}
+
+.phone-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.phone:not(.start-screen)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+  pointer-events: none;
 }
 
 .HUD {
@@ -180,26 +206,19 @@ body {
   margin-bottom: 12px;
 }
 
-.ticket-row>br {
-  display: none;
-}
-
 .ticket-card {
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-height: 190px;
   padding: 8px 7px 0;
+  position: relative;
   overflow: hidden;
   border: 3px solid transparent;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.95);
-  color: #1a1a1a;
+  color: var(--ink);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-}
-
-.ticket-card {
-  position: relative;
 }
 
 .ticket-cancel {
@@ -236,10 +255,12 @@ body {
 
 .ticket-customer {
   padding-right: 20px !important;
+  font-size: 0.9rem;
+  color: var(--deep-ink);
 }
 
 .ticket-card.ticket-active {
-  border-color: #a8ffdb;
+  border-color: var(--mint);
   box-shadow: 0 0 0 3px rgba(168, 255, 219, 0.6), 0 4px 10px rgba(0, 0, 0, 0.18);
 }
 
@@ -248,11 +269,6 @@ body {
   margin: 0;
   padding: 0;
   line-height: 1.15;
-}
-
-.ticket-customer {
-  font-size: 0.9rem;
-  color: #0d1b2a;
 }
 
 .ticket-dish {
@@ -287,10 +303,10 @@ body {
   min-height: 44px;
   margin: 0;
   padding: 3px 4px;
-  border: 2px solid #0d1b2a;
+  border: 2px solid var(--deep-ink);
   border-radius: 8px;
-  background: #fff;
-  color: #123;
+  background: var(--surface);
+  color: var(--control-ink);
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
@@ -299,7 +315,7 @@ body {
 }
 
 .ticket-action button:hover {
-  background: #a8ffdb;
+  background: var(--mint);
 }
 
 .ticket-action button.tutorial-target {
@@ -376,6 +392,8 @@ body {
 }
 
 .customer-window {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: 160px;
   display: flex;
@@ -383,18 +401,24 @@ body {
   justify-content: center;
   border: 8px solid #795548;
   border-radius: 18px;
-  background-color: #bde8f2;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)),
-    url("../../img/diet/ParkBG.jpeg"),
-    linear-gradient(#bde8f2 0 72%, #e8cfa2 72%);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background: linear-gradient(#bde8f2 0 72%, #e8cfa2 72%);
   box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
+.customer-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
 .customer-face {
+  position: relative;
+  z-index: 1;
   width: 90px;
   height: 90px;
   display: flex;
@@ -402,30 +426,46 @@ body {
   justify-content: center;
   border-radius: 50%;
   background-color: transparent;
-  color: #1a1a1a;
+  color: var(--ink);
   font-size: 5.5rem;
   line-height: 1;
+  animation: customer-breathe 3.8s ease-in-out infinite;
 }
 
-.customer-details {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.35);
-  text-align: center;
+.customer-face-emoji {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
 }
 
-.customer-details h3,
-.customer-details p {
-  margin: 0;
+.customer-face.is-tilting .customer-face-emoji {
+  animation: customer-head-tilt 900ms ease-in-out;
 }
 
-.customer-details h3 {
-  font-size: 1rem;
+@keyframes customer-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-4px) scale(1.025);
+  }
 }
 
-.customer-details p {
-  font-size: 0.88rem;
+@keyframes customer-head-tilt {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  35% {
+    transform: rotate(-7deg);
+  }
+
+  70% {
+    transform: rotate(3deg);
+  }
 }
 
 .start-screen {
@@ -445,13 +485,11 @@ body {
 
 .start-icon {
   display: block;
-  width: 104px;
-  height: 104px;
+  width: 300px;
+  height: 220px;
   margin: 0 auto 8px;
-  border: 4px solid rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
+  border-radius: 10%;
   object-fit: cover;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .start-actions {
@@ -474,17 +512,6 @@ body {
   text-align: center;
 }
 
-.order-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-}
-
-.order-actions .order-status {
-  flex: 1;
-}
-
 .passage-nav {
   display: flex;
   justify-content: space-between;
@@ -504,8 +531,8 @@ body {
   padding: 10px 16px;
   border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 12px;
-  background: #fff;
-  color: #123;
+  background: var(--surface);
+  color: var(--control-ink);
   font: inherit;
   font-weight: 700;
   line-height: 1.2;
@@ -518,13 +545,13 @@ body {
 .action-button button:hover,
 .passage-nav button:hover,
 .tray-controls button:hover {
-  background: #a8ffdb;
+  background: var(--mint);
 }
 
 .action-button button:focus-visible,
 .passage-nav button:focus-visible,
 .tray-controls button:focus-visible {
-  outline: 3px solid #a8ffdb;
+  outline: 3px solid var(--mint);
   outline-offset: 2px;
 }
 
@@ -546,7 +573,7 @@ body {
 
   to {
     background: #ff8a00;
-    border-color: #ffffff;
+    border-color: var(--surface);
     box-shadow: 0 0 0 5px rgba(255, 138, 0, 0.55), 0 0 18px 6px rgba(255, 200, 0, 0.8);
   }
 }
@@ -555,19 +582,6 @@ body {
   flex: 1;
   min-height: 44px;
   padding: 6px 10px;
-}
-
-.order-status {
-  margin: 0;
-  font-size: 0.85rem;
-}
-
-.fulfill-hint {
-  flex: 1;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-align: center;
-  align-self: center;
 }
 
 .tray-controls {
@@ -590,18 +604,39 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  z-index: 20;
+}
+
+.preparation-screen .action-button {
+  margin: 8px 0 0;
+}
+
+.preparation-screen .prep-action {
+  margin: 6px 0;
+}
+
+.preparation-screen .prep-action-pad {
+  height: 86px;
+}
+
+.assembly-screen .ingredient-shelf {
+  bottom: 76px;
+  max-height: 42%;
+}
+
+.assembly-screen .prep-area {
+  margin-bottom: 6px;
 }
 
 .ticket-box {
   background: rgba(255, 255, 255, 0.95);
-  color: #1a1a1a;
+  color: var(--ink);
   border-radius: 16px;
   padding: 12px 14px;
   margin-bottom: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
-  /* border: 6px solid #00f187; */
   gap: 2px;
 }
 
@@ -609,7 +644,17 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 2px;
+}
+
+.ticket-header h3 {
+  min-width: 0;
+}
+
+.ticket-header .timer-value {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
 }
 
 .ticket-box h3,
@@ -621,11 +666,19 @@ body {
 
 .ticket-box h3 {
   font-size: 1.05rem;
-  color: #0d1b2a;
+  color: var(--deep-ink);
 }
 
 .ticket-box p {
   font-size: 0.9rem;
+}
+
+.preparation-summary .cooking-method-type {
+  font-size: 1.05rem;
+}
+
+.ticket-box .preparation-reason {
+  margin-top: 2px;
 }
 
 .cooking-result-box {
@@ -637,7 +690,7 @@ body {
   margin: 0;
   padding: 24px 18px;
   background: rgba(255, 255, 255, 0.95);
-  color: #1a1a1a;
+  color: var(--ink);
   border-radius: 16px;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -646,9 +699,21 @@ body {
 
 .cooking-doneness {
   margin: 0;
-  color: #0d1b2a;
+  color: var(--deep-ink);
   font-size: 2rem;
   font-weight: 700;
+}
+
+.cooking-doneness.raw {
+  color: #2563eb;
+}
+
+.cooking-doneness.perfect {
+  color: #16a34a;
+}
+
+.cooking-doneness.overcooked {
+  color: #dc2626;
 }
 
 .cooking-ingredient {
@@ -664,11 +729,11 @@ body {
 }
 
 .cooking-method-type.healthy {
-  color: #1261a0;
+  color: #16a34a;
 }
 
 .cooking-method-type.unhealthy {
-  color: #c47f00;
+  color: #dc2626;
 }
 
 .cooking-preparation {
@@ -680,7 +745,7 @@ body {
 .day-tally-box {
   width: 100%;
   background: rgba(255, 255, 255, 0.95);
-  color: #1a1a1a;
+  color: var(--ink);
   border-radius: 16px;
   padding: 20px 16px;
   text-align: center;
@@ -694,7 +759,7 @@ body {
 
 .day-tally-box h2 {
   margin: 0;
-  color: #0d1b2a;
+  color: var(--deep-ink);
   font-size: 1.15rem;
 }
 
@@ -711,7 +776,7 @@ body {
 }
 
 .day-tally-box .action-button button {
-  background-color: #00f187;
+  background-color: var(--green);
   margin-bottom: 0;
 }
 
@@ -728,7 +793,7 @@ body {
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #a8ffdb;
+  color: var(--mint);
 }
 
 #tray {
@@ -754,7 +819,7 @@ body {
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #a8ffdb;
+  color: var(--mint);
 }
 
 .ingredient-grid {
@@ -764,18 +829,11 @@ body {
   gap: 8px;
 }
 
-.ingredient-grid>br {
-  display: none;
-}
-
 .ingredient-grid button {
   appearance: none;
   width: 100%;
   min-width: 0;
-  max-width: none;
   height: 72px;
-  min-height: 72px;
-  max-height: 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -785,17 +843,13 @@ body {
   border: 2px solid rgba(255, 255, 255, 0.65);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.94);
-  color: #1a1a1a;
+  color: var(--ink);
   font: inherit;
   font-size: 0.8rem;
   line-height: 1.15;
   text-align: center;
   cursor: pointer;
   transition: transform 120ms ease, background-color 120ms ease;
-}
-
-.ingredient-grid .ingredient-button {
-  font-size: 0.8rem;
 }
 
 .ingredient-grid .ingredient-icon {
@@ -810,7 +864,7 @@ body {
 }
 
 .ingredient-grid button:hover {
-  background: #ffffff;
+  background: var(--surface);
   transform: translateY(-2px);
 }
 
@@ -819,7 +873,7 @@ body {
 }
 
 .ingredient-grid button:focus-visible {
-  outline: 3px solid #a8ffdb;
+  outline: 3px solid var(--mint);
   outline-offset: 2px;
 }
 
@@ -844,8 +898,8 @@ body {
   padding: 12px 16px;
   border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 14px;
-  background: #fff;
-  color: #123;
+  background: var(--surface);
+  color: var(--control-ink);
   font: inherit;
   font-weight: 700;
   line-height: 1.25;
@@ -853,31 +907,12 @@ body {
 }
 
 .method-options button:hover {
-  background: #a8ffdb;
+  background: var(--mint);
 }
 
 .method-options button:focus-visible {
-  outline: 3px solid #a8ffdb;
+  outline: 3px solid var(--mint);
   outline-offset: 2px;
-}
-
-.tutorial-message {
-  margin: 8px 0;
-  padding: 12px 16px;
-  border: 2px solid #a8ffdb;
-  border-radius: 12px;
-  background: rgba(168, 255, 219, 0.16);
-  color: #fff;
-  text-align: center;
-}
-
-.tutorial-message strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.tutorial-message p {
-  margin: 0;
 }
 
 .skill-instructions {
@@ -891,16 +926,12 @@ body {
   width: 100%;
   height: 44px;
   overflow: visible;
-  border: 3px solid #fff;
+  border: 3px solid var(--surface);
   border-radius: 12px;
 }
 
-.skill-zone-raw,
-.skill-zone-overcooked {
-  width: 42%;
-}
-
 .skill-zone-raw {
+  width: 42%;
   background: #2563eb;
   border-radius: 8px 0 0 8px;
 }
@@ -911,6 +942,7 @@ body {
 }
 
 .skill-zone-overcooked {
+  width: 42%;
   background: #dc2626;
   border-radius: 0 8px 8px 0;
 }
@@ -923,7 +955,7 @@ body {
   width: 5px;
   border: 1px solid #111;
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
   transform: translateX(-50%);
   animation: skill-slide var(--skill-marker-duration, 3.2s) linear infinite alternate;
@@ -973,10 +1005,6 @@ body {
   gap: 6px;
 }
 
-.menu-grid>br {
-  display: none;
-}
-
 .menu-pick-button {
   appearance: none;
   display: flex;
@@ -989,7 +1017,7 @@ body {
   border: 2px solid rgba(255, 255, 255, 0.65);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.94);
-  color: #1a1a1a;
+  color: var(--ink);
   font: inherit;
   line-height: 1.05;
   text-align: center;
@@ -1007,8 +1035,8 @@ body {
 }
 
 .menu-pick-button.menu-picked {
-  border-color: #0d1b2a;
-  background: #a8ffdb;
+  border-color: var(--deep-ink);
+  background: var(--mint);
   box-shadow: 0 0 0 3px rgba(168, 255, 219, 0.7);
 }
 
@@ -1019,7 +1047,7 @@ body {
 
 .menu-pick-button:focus-visible,
 #menu-start:focus-visible {
-  outline: 3px solid #a8ffdb;
+  outline: 3px solid var(--mint);
   outline-offset: 2px;
 }
 
@@ -1030,8 +1058,8 @@ body {
   padding: 10px 16px;
   border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 12px;
-  background: #00f187;
-  color: #123;
+  background: var(--green);
+  color: var(--control-ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -1049,38 +1077,7 @@ body {
   font-size: 0.85rem;
 }
 
-/* Preparation feedback and micro-actions */
-.prep-feedback {
-  margin: 8px 0;
-  padding: 8px 12px;
-  border: 3px solid;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.prep-feedback strong {
-  display: block;
-  margin-bottom: 2px;
-}
-
-.prep-feedback p {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.25;
-}
-
-.prep-feedback.healthy {
-  background: #e7f8ec;
-  border-color: #16a34a;
-  color: #14532d;
-}
-
-.prep-feedback.unhealthy {
-  background: #fdeaea;
-  border-color: #dc2626;
-  color: #7f1d1d;
-}
-
+/* Preparation micro-actions */
 .prep-action {
   display: flex;
   flex-direction: column;
@@ -1104,21 +1101,28 @@ body {
   justify-content: center;
   width: 100%;
   height: 95px;
-  border: 3px dashed rgba(255, 255, 255, 0.9);
-  border-radius: 14px;
+  border: 0px solid rgba(237, 232, 208, 0.9);
+  border-radius: 15px;
   background-color: rgba(0, 0, 0, 0.3);
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
-    url("../../img/diet/CuttingBoard.jpeg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
   font-size: 2.6rem;
   line-height: 1;
   cursor: pointer;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.prep-action-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  border: 3px solid rgba(237, 232, 208, 0.9);
+  border-radius: 14px;
 }
 
 .prep-action-icon {
@@ -1128,10 +1132,32 @@ body {
   pointer-events: none;
   transform: translate(-50%, -50%) translate(var(--icon-x, 0px), var(--icon-y, 0px)) scale(var(--icon-scale-x, 1), var(--icon-scale-y, 1));
   transition: transform 50ms linear;
+  animation: prep-action-pulse 1.2s ease-in-out infinite;
+}
+
+.prep-action-pad:active .prep-action-icon,
+.prep-action-pad.prep-action-held .prep-action-icon,
+.prep-action-pad.prep-action-dragging .prep-action-icon {
+  animation-play-state: paused;
+}
+
+@keyframes prep-action-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.12;
+  }
+}
+
+.prep-action-dragging .prep-action-icon {
+  transition: none;
 }
 
 .prep-action-knife .prep-action-icon {
-  animation: prep-knife 360ms ease-in-out;
+  animation: prep-action-pulse 1.2s ease-in-out infinite, prep-knife 360ms ease-in-out;
 }
 
 @keyframes prep-knife {
@@ -1151,13 +1177,19 @@ body {
 }
 
 .prep-action-pad:disabled {
+  border-radius: 18px;
   border-style: solid;
-  border-color: #a8ffdb;
+  border-color: var(--mint);
+  border-width: 3px;
   cursor: default;
 }
 
+.prep-action-pad:disabled .prep-action-icon {
+  animation: none;
+}
+
 .prep-action-pad:focus-visible {
-  outline: 3px solid #a8ffdb;
+  outline: 3px solid var(--mint);
   outline-offset: 2px;
 }
 
@@ -1186,7 +1218,7 @@ body {
 .prep-action-fill {
   width: 0;
   height: 100%;
-  background: #a8ffdb;
+  background: var(--mint);
 }
 
 #prep-continue {
@@ -1195,15 +1227,15 @@ body {
   padding: 10px 16px;
   border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 12px;
-  background: #fff;
-  color: #123;
+  background: var(--surface);
+  color: var(--control-ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 #prep-continue:hover:not(:disabled) {
-  background: #a8ffdb;
+  background: var(--mint);
 }
 
 #prep-continue:disabled {
@@ -1228,9 +1260,16 @@ html {
 /* Game controls: no double-tap zoom, no grey tap flash, no text selection */
 button,
 .prep-action-pad {
-  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.prep-action-pad {
+  touch-action: none;
 }
 
 .phone {
@@ -1269,11 +1308,11 @@ button,
   .tray-controls button:hover,
   .method-options button:hover,
   #prep-continue:hover:not(:disabled) {
-    background: #fff;
+    background: var(--surface);
   }
 
   .ticket-action button:hover {
-    background: #fff;
+    background: var(--surface);
   }
 
   .ingredient-grid button:hover {
@@ -1287,11 +1326,11 @@ button,
   .method-options button:active,
   .ticket-action button:active,
   .menu-pick-button:active {
-    background: #a8ffdb;
+    background: var(--mint);
   }
 
   .day-tally-box .action-button button:hover {
-    background-color: #00f187;
+    background-color: var(--green);
   }
 }
 
@@ -1299,7 +1338,7 @@ button,
 @media (max-width: 480px) {
   body {
     padding: 0;
-    background: linear-gradient(to top, #00f187, #0004fd) fixed;
+    background: linear-gradient(to top, var(--green), #0004fd) fixed;
   }
 
   #story {
@@ -1308,7 +1347,7 @@ button,
 
   .phone {
     border-radius: 0;
-    padding: 16px;
+    padding: 16px 16px calc(76px + env(safe-area-inset-bottom, 0px));
     height: 100vh;
     height: 100dvh;
     min-height: 600px;
@@ -1393,10 +1432,6 @@ button,
     font-size: 0.8rem;
   }
 
-  .fulfill-hint {
-    font-size: 0.8rem;
-  }
-
   .prep-action-pad {
     height: 96px;
   }
@@ -1409,7 +1444,7 @@ button,
 /* Very narrow phones (<= 360px) and short landscape screens */
 @media (max-width: 360px) {
   .phone {
-    padding: 12px;
+    padding: 12px 12px calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
   .passage-nav {
@@ -1453,6 +1488,11 @@ button,
 
 @media (prefers-reduced-motion: reduce) {
 
+  .customer-face,
+  .customer-face.is-tilting .customer-face-emoji {
+    animation: none;
+  }
+
   .ticket-action button.tutorial-target,
   .tutorial-target,
   .prep-action-bump {
@@ -1461,6 +1501,7 @@ button,
 
   .prep-action-icon {
     animation-duration: 1ms !important;
+    animation-iteration-count: 1;
     transition-duration: 1ms;
   }
 }
@@ -1599,6 +1640,29 @@ var customerNames = [
     "Reese", "Robin", "Devon", "Pavan"
 ];
 
+var customerEmojis = {
+    Alice:  "😀",
+    Jordan: "😃",
+    Sam:    "😄",
+    Jesse:  "😁",
+    Tyler:  "😆",
+    Anna:   "😅",
+    Rique:  "😂",
+    Morgan: "🙂",
+    Casey:  "🙃",
+    Riley:  "😉",
+    Avery:  "😊",
+    Quinn:  "😇",
+    Drew:   "🥰",
+    Jamie:  "😍",
+    Parker: "🤩",
+    Cameron:"😎",
+    Reese:  "🧐",
+    Robin:  "🤓",
+    Devon:  "🥳",
+    Pavan:  "😏"
+};
+
 /* Words used to name a generated dish */
 var dishTypes = ["Bowl", "Wrap", "Taco", "Stir Fry", "Medley", "Plate", "Skillet", "Salad"];
 
@@ -1632,8 +1696,170 @@ var lastTickTime = 0;
 var maxPrepTrayIngredients = 3;
 var maxTickets = 3;
 
+// audio paths are relative to FoodTruck.html
+var audioFilePaths = {
+    navigation: "audio/Navigation.mp3",
+    gameMusic: "audio/FoodTruckBG.mp3",
+    cookingMusic: "audio/CookingMusic.mp3",
+    stopCooking: "audio/StopCooking.mp3",
+    cookingComplete: "audio/CookingComplete.mp3",
+    ingredientAdded: "audio/IngredientSelect.mp3",
+    takeOrder: "audio/TakeOrder.mp3",
+    tallyBad: "audio/BadDayJingle.mp3",
+    tallyMedium: "audio/GoodDayJingle.mp3",
+    tallyGood: "audio/GreatDayJingle.mp3",
+    fulfillOrder: "audio/Fulfill.mp3",
+    prepTap: "audio/KnifeChop.mp3",
+    prepSlide: "audio/Slice.mp3",
+    prepShake: "audio/Shake.mp3",
+    prepSquish: "audio/Squish.mp3"
+};
+var audioPlayers = {};
+var gameMusicVolume = 1;
+var cookingGameMusicVolume = 0.2;
+
+window.FoodTruckAudio = {
+    playEffect: function (name) {
+        var path = audioFilePaths[name];
+
+        if (!path) {
+            return;
+        }
+
+        var player = this.getPlayer(name, path);
+        player.loop = false;
+        player.pause();
+        player.currentTime = 0;
+        this.reportPlaybackFailure(name, player.play());
+    },
+
+    playEffectThen: function (name, nextName) {
+        var path = audioFilePaths[name];
+
+        if (!path) {
+            this.playEffect(nextName);
+            return;
+        }
+
+        var player = this.getPlayer(name, path);
+        var self = this;
+
+        player.loop = false;
+        player.pause();
+        player.currentTime = 0;
+        player.onended = function () {
+            player.onended = null;
+            self.playEffect(nextName);
+        };
+
+        var playResult = player.play();
+
+        if (playResult && typeof playResult.catch === "function") {
+            playResult.catch(function (error) {
+                player.onended = null;
+                console.error("Could not play audio for " + name + ".", error);
+            });
+        }
+    },
+
+    startLoop: function (name, volume) {
+        var path = audioFilePaths[name];
+
+        if (!path) {
+            return;
+        }
+
+        var player = this.getPlayer(name, path);
+        player.loop = true;
+        player.volume = volume;
+        if (player.paused || player.ended) {
+            player.currentTime = 0;
+            this.reportPlaybackFailure(name, player.play());
+        }
+    },
+
+    stopLoop: function (name) {
+        var player = audioPlayers[name];
+
+        if (player) {
+            player.pause();
+            player.currentTime = 0;
+        }
+    },
+
+    setLoopVolume: function (name, volume) {
+        if (audioPlayers[name]) {
+            audioPlayers[name].volume = volume;
+        }
+    },
+
+    getPlayer: function (name, path) {
+        if (!audioPlayers[name]) {
+            var player = new Audio(path);
+
+            player.preload = "auto";
+            player.addEventListener("error", function () {
+                console.error("Could not load audio file for " + name + ": " + path);
+            });
+            audioPlayers[name] = player;
+        }
+
+        return audioPlayers[name];
+    },
+
+    reportPlaybackFailure: function (name, playResult) {
+        if (playResult && typeof playResult.catch === "function") {
+            playResult.catch(function (error) {
+                console.error("Could not play audio for " + name + ".", error);
+            });
+        }
+    },
+
+    syncPassage: function () {
+        var state = SugarCube.State.variables;
+        var passage = SugarCube.State.passage;
+
+        if (passage === "DayTally") {
+            this.stopLoop("cookingMusic");
+            this.stopLoop("gameMusic");
+            var averageScore = (state.satisfactionScore + state.healthinessScore) / 2;
+            var tallySound = averageScore <= 2
+                ? "tallyBad"
+                : averageScore >= 4 ? "tallyGood" : "tallyMedium";
+
+            this.playEffect(tallySound);
+            return;
+        }
+
+        if (passage === "Start" || passage === "ChooseMenu") {
+            return;
+        }
+
+        if (state.numOrders > 0) {
+            this.startLoop("gameMusic", gameMusicVolume);
+        }
+
+        if (passage === "CookingMinigame") {
+            this.setLoopVolume("gameMusic", cookingGameMusicVolume);
+            this.startLoop("cookingMusic", 1);
+        } else {
+            this.stopLoop("cookingMusic");
+            this.setLoopVolume("gameMusic", gameMusicVolume);
+        }
+    }
+};
+
 window.FoodTruck = {
     ingredientDatabase: ingredientDatabase,
+
+    /* Function Description: Returns the face emoji assigned to a customer */
+    customerEmoji: function (customerName) {
+        if (!Object.prototype.hasOwnProperty.call(customerEmojis, customerName)) {
+            throw new RangeError("Unknown customer name: " + customerName);
+        }
+
+        return customerEmojis[customerName];
+    },
 
     /* Function Description: Returns the ticket the player is currently
        preparing, or null if none is selected */
@@ -1742,11 +1968,16 @@ window.FoodTruck = {
         }
 
         var pickIndex = state.menuPicks.indexOf(ingredient.id);
+        var added = false;
 
         if (pickIndex !== -1) {
             state.menuPicks.splice(pickIndex, 1);
         } else if (state.menuPicks.length < menuPickCount) {
             state.menuPicks.push(ingredient.id);
+            added = true;
+        }
+        if (added) {
+            FoodTruckAudio.playEffect("ingredientAdded");
         }
         this.refreshMenuSelection();
     },
@@ -1897,6 +2128,8 @@ window.FoodTruck = {
         state.tutorialMode = false;
         state.tutorialStep = null;
         state.tutorialIngredientIndex = 0;
+        FoodTruckAudio.stopLoop("gameMusic");
+        FoodTruckAudio.stopLoop("cookingMusic");
         this.stopOrderTimer();
         state.tickets = [];
         state.activeTicketId = null;
@@ -2095,6 +2328,7 @@ window.FoodTruck = {
             return;
         }
 
+        FoodTruckAudio.playEffect("takeOrder");
         state.activeTicketId = ticketId;
         state.prepTray = [];
         state.pendingIngredient = null;
@@ -2224,48 +2458,21 @@ window.FoodTruck = {
             return;
         }
 
-        var label = document.createElement("p");
-        var pad = document.createElement("button");
-
-        console.log("PAD CSS TEST:", JSON.stringify({
-            touchActionSupported: CSS.supports("touch-action", "none"),
-            buttonHeight: getComputedStyle(pad).height,
-            buttonPosition: getComputedStyle(pad).position,
-            buttonBackground: getComputedStyle(pad).backgroundColor
-        }));
-
-        var icon = document.createElement("span");
-        var track = document.createElement("div");
-        var fill = document.createElement("div");
+        var label = host.querySelector(".prep-action-label");
+        var pad = host.querySelector(".prep-action-pad");
+        var icon = host.querySelector(".prep-action-icon");
+        var fill = host.querySelector(".prep-action-fill");
         var finished = false;
 
-        label.className = "prep-action-label";
+        if (!label || !pad || !icon || !fill) {
+            throw new Error("The preparation action controls are unavailable.");
+        }
         label.textContent = action.label;
-        pad.type = "button";
-        pad.className = "prep-action-pad";
-        var computed = window.getComputedStyle(pad);
-
-        console.log("Touch action diagnostic:", JSON.stringify({
-            inline: pad.style.touchAction,
-            computed: computed.getPropertyValue("touch-action"),
-            webkit: computed.getPropertyValue("-webkit-touch-callout"),
-            className: pad.className,
-            stylesheetCount: document.styleSheets.length
-        }));
-
-        icon.className = "prep-action-icon";
         icon.textContent = action.icon;
-        pad.appendChild(icon);
-        track.className = "prep-action-progress";
-        fill.className = "prep-action-fill";
-        track.appendChild(fill);
         // long-press (hold) and drag (scrub) must not open the mobile context menu
         pad.addEventListener("contextmenu", function (event) {
             event.preventDefault();
         });
-        host.appendChild(label);
-        host.appendChild(pad);
-        host.appendChild(track);
 
         function setProgress(fraction) {
             fill.style.width = Math.min(100, fraction * 100) + "%";
@@ -2325,6 +2532,14 @@ window.FoodTruck = {
             if (finished) {
                 return;
             }
+            var actionSound = action.type === "tap"
+                ? "prepTap"
+                : action.type === "swipe" ? "prepSlide"
+                    : action.type === "scrub" ? "prepShake" : null;
+
+            if (actionSound) {
+                FoodTruckAudio.playEffect(actionSound);
+            }
             steps += 1;
             bump();
             if (action.icon === "\uD83D\uDD2A" && action.type === "tap") {
@@ -2347,6 +2562,7 @@ window.FoodTruck = {
                     clearInterval(timer);
                     timer = null;
                 }
+                FoodTruckAudio.stopLoop("prepSquish");
                 if (!finished) {
                     setProgress(0);
                     icon.style.removeProperty("--icon-scale-x");
@@ -2358,6 +2574,7 @@ window.FoodTruck = {
                 if (timer !== null || finished) {
                     return;
                 }
+                FoodTruckAudio.startLoop("prepSquish", 1);
                 pad.classList.add("prep-action-held");
                 startTime = performance.now();
                 timer = setInterval(function () {
@@ -2369,6 +2586,7 @@ window.FoodTruck = {
                         icon.style.setProperty("--icon-scale-y", 0.6);
                         clearInterval(timer);
                         timer = null;
+                        FoodTruckAudio.stopLoop("prepSquish");
                         pad.classList.remove("prep-action-held");
                         finish();
                     } else {
@@ -2442,6 +2660,7 @@ window.FoodTruck = {
                 dragging = false;
                 activeInput = null;
                 activeTouchId = null;
+                pad.classList.remove("prep-action-dragging");
                 resetIconPosition();
             }
 
@@ -2456,6 +2675,7 @@ window.FoodTruck = {
                 direction = 0;
                 extreme = event.clientX;
 
+                pad.classList.add("prep-action-dragging");
                 capture(event);
                 moveIcon(event);
             });
@@ -2494,6 +2714,7 @@ window.FoodTruck = {
                 direction = 0;
                 extreme = touch.clientX;
 
+                pad.classList.add("prep-action-dragging");
                 moveIcon(touch);
             }, { passive: false });
 
@@ -2598,6 +2819,10 @@ window.FoodTruck = {
         if (!marker || !track || track.getBoundingClientRect().width === 0) {
             throw new Error("The cooking skill-check track or marker is unavailable.");
         }
+
+        FoodTruckAudio.playEffectThen("stopCooking", "cookingComplete");
+        FoodTruckAudio.playEffect("ingredientAdded");
+        FoodTruckAudio.stopLoop("cookingMusic");
 
         var trackBounds = track.getBoundingClientRect();
         var markerBounds = marker.getBoundingClientRect();
@@ -2754,6 +2979,7 @@ window.FoodTruck = {
             throw new Error("The prep tray does not match the active order.");
         }
 
+        FoodTruckAudio.playEffect("fulfillOrder");
         state.ordersCompleted += 1;
         state.dayScore += 1;
         state.numOrders -= 1;
@@ -2940,8 +3166,46 @@ window.FoodTruck = {
     }
 };
 
+document.addEventListener("click", function (event) {
+    var target = event.target;
+    var button = target && target.closest ? target.closest("button") : null;
+
+    if (!button || button.disabled) {
+        return;
+    }
+    if (button.classList.contains("menu-pick-button") ||
+        button.classList.contains("ingredient-button") ||
+        button.classList.contains("prep-action-pad")) {
+        return;
+    }
+
+    if (button.id === "menu-start") {
+        if (SugarCube.State.variables.menuPicks.length === 3) {
+            FoodTruckAudio.playEffect("navigation");
+        }
+        return;
+    }
+    if (button.id === "prep-continue") {
+        if (SugarCube.State.variables.prepActionDone) {
+            FoodTruckAudio.playEffect("navigation");
+        }
+        return;
+    }
+
+    var label = button.textContent.trim();
+
+    if (label === "Take Order" || label === "Fulfill Order" || label === "Stop Cooking") {
+        return;
+    }
+    if (button.hasAttribute("data-passage") || button.classList.contains("macro-button")) {
+        FoodTruckAudio.playEffect("navigation");
+    }
+}, true);
+
 window.jQuery(document).on(":passagedisplay", function () {
     var state = SugarCube.State.variables;
+
+    initializeCustomerIdleAnimation();
 
     // resume ticking if tickets exist but the timer isn't running (e.g. after loading a save)
     if (state.tickets && state.tickets.length && !orderTimerInterval) {
@@ -2977,7 +3241,45 @@ window.jQuery(document).on(":passagedisplay", function () {
     }
     window.FoodTruck.initPrepAction();
     window.FoodTruck.updateTutorialHighlights();
-});</script><tw-passagedata pid="1" name="ActiveTicketWidget" tags="widget" position="100,100" size="100,100">&lt;&lt;widget &quot;activeTicket&quot;&gt;&gt;\
+    window.FoodTruckAudio.syncPassage();
+});
+
+var customerIdleTimeout = null;
+
+function initializeCustomerIdleAnimation() {
+    if (customerIdleTimeout !== null) {
+        window.clearTimeout(customerIdleTimeout);
+        customerIdleTimeout = null;
+    }
+
+    var face = document.querySelector(".customer-face");
+    var prefersReducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!face || prefersReducedMotion) {
+        return;
+    }
+
+    var scheduleTilt = function () {
+        customerIdleTimeout = window.setTimeout(function () {
+            customerIdleTimeout = null;
+            if (!document.documentElement.contains(face)) {
+                return;
+            }
+
+            face.classList.add("is-tilting");
+            customerIdleTimeout = window.setTimeout(function () {
+                customerIdleTimeout = null;
+                face.classList.remove("is-tilting");
+                if (document.documentElement.contains(face)) {
+                    scheduleTilt();
+                }
+            }, 900);
+        }, 6000 + Math.random() * 10000);
+    };
+
+    scheduleTilt();
+}</script><tw-passagedata pid="1" name="ActiveTicketWidget" tags="widget" position="100,100" size="100,100">&lt;&lt;widget &quot;activeTicket&quot;&gt;&gt;\
 &lt;&lt;set _wOrder = FoodTruck.getActiveOrder()&gt;&gt;\
 &lt;&lt;if _wOrder&gt;&gt;\
 &lt;div class=&quot;ticket-box compact-ticket&quot;&gt;\
@@ -3016,16 +3318,19 @@ window.jQuery(document).on(":passagedisplay", function () {
 &lt;&lt;set $availableCustomers = []&gt;&gt;
 &lt;&lt;set $tickets = []&gt;&gt;
 &lt;&lt;set $activeTicketId = null&gt;&gt;
-&lt;&lt;set $nextTicketId = 1&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="350,100" size="100,100">&lt;div class=&quot;phone start-screen&quot;&gt;\
+&lt;&lt;set $nextTicketId = 1&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="PhoneBackground" tags="widget" position="350,100" size="100,100">&lt;&lt;widget &quot;phoneBackground&quot;&gt;&gt;\
+&lt;img class=&quot;phone-background&quot; src=&quot;../../img/diet/FoodTruckBG.webp&quot; width=&quot;760&quot; height=&quot;421&quot; alt=&quot;&quot; decoding=&quot;async&quot;&gt;\
+&lt;&lt;/widget&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="Start" tags="" position="475,100" size="100,100">&lt;div class=&quot;phone start-screen&quot;&gt;\
     &lt;h1&gt;Food Truck&lt;/h1&gt;\
     &lt;p&gt;Serve customers, prepare delicious meals, and grow your food truck.&lt;/p&gt;\
-    &lt;img class=&quot;start-icon&quot; src=&quot;../../img/diet/FoodTruckICON.jpeg&quot; alt=&quot;Food truck icon&quot;&gt;\
+    &lt;img class=&quot;start-icon&quot; src=&quot;../../img/diet/FoodTruckICON.png&quot; width=&quot;208&quot; height=&quot;208&quot; alt=&quot;Food truck icon&quot; decoding=&quot;async&quot;&gt;\
     &lt;div class=&quot;action-button start-actions&quot;&gt;\
         &lt;&lt;button &quot;Start Day&quot; &quot;ChooseMenu&quot;&gt;&gt;&lt;&lt;run FoodTruck.endTutorial()&gt;&gt;&lt;&lt;run FoodTruck.beginMenuSelection()&gt;&gt;&lt;&lt;/button&gt;&gt;\
         &lt;&lt;button &quot;Play Tutorial&quot; &quot;TakeOrderScreen&quot;&gt;&gt;&lt;&lt;run FoodTruck.startTutorial()&gt;&gt;&lt;&lt;/button&gt;&gt;\
-        &lt;&lt;button &quot;Toggle Debug Mode&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;run FoodTruck.toggleDebugMode()&gt;&gt;&lt;&lt;/button&gt;&gt;\
+        &lt;!-- &lt;&lt;button &quot;Toggle Debug Mode&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;run FoodTruck.toggleDebugMode()&gt;&gt;&lt;&lt;/button&gt;&gt; --&gt;\
     &lt;/div&gt;\
-&lt;/div&gt;\</tw-passagedata><tw-passagedata pid="4" name="ChooseMenu" tags="" position="475,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+&lt;/div&gt;\</tw-passagedata><tw-passagedata pid="5" name="ChooseMenu" tags="" position="600,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;div class=&quot;HUD&quot;&gt;\
         &lt;span&gt;&lt;strong&gt;Day:&lt;/strong&gt; $currentDay&lt;/span&gt;\
     &lt;/div&gt;\
@@ -3047,16 +3352,21 @@ window.jQuery(document).on(":passagedisplay", function () {
     &lt;div class=&quot;passage-nav&quot;&gt;\
         &lt;&lt;button &quot;Exit to Menu&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;run FoodTruck.endTutorial()&gt;&gt;&lt;&lt;/button&gt;&gt;\
     &lt;/div&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="TakeOrderScreen" tags="" position="600,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="TakeOrderScreen" tags="" position="725,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;div class=&quot;HUD&quot;&gt;\
         &lt;span&gt;&lt;strong&gt;Day:&lt;/strong&gt; $currentDay&lt;/span&gt; |\
         &lt;span&gt;&lt;strong&gt;Orders Left:&lt;/strong&gt; $numOrders&lt;/span&gt; |\
         &lt;span&gt;&lt;strong&gt;Completed:&lt;/strong&gt; $dayScore&lt;/span&gt;\
     &lt;/div&gt;\
     &lt;hr&gt;\
+    &lt;&lt;set _customerOrder = FoodTruck.getActiveOrder()&gt;&gt;\
     &lt;section class=&quot;customer-panel&quot;&gt;\
         &lt;div class=&quot;customer-window&quot;&gt;\
-            &lt;div class=&quot;customer-face&quot; role=&quot;img&quot; aria-label=&quot;Placeholder customer face&quot;&gt;🙂&lt;/div&gt;\
+            &lt;img class=&quot;customer-background&quot; src=&quot;../../img/diet/ParkBG.webp&quot; width=&quot;660&quot; height=&quot;369&quot; alt=&quot;&quot; decoding=&quot;async&quot;&gt;\
+            &lt;&lt;if _customerOrder&gt;&gt;\
+                &lt;div class=&quot;customer-face&quot; role=&quot;img&quot; aria-label=&quot;&lt;&lt;print _customerOrder.custName&gt;&gt;&quot;&gt;&lt;span class=&quot;customer-face-emoji&quot;&gt;&lt;&lt;print FoodTruck.customerEmoji(_customerOrder.custName)&gt;&gt;&lt;/span&gt;&lt;/div&gt;\
+            &lt;&lt;/if&gt;&gt;\
         &lt;/div&gt;\
     &lt;/section&gt;\
     &lt;div class=&quot;ticket-row&quot;&gt;\
@@ -3102,7 +3412,8 @@ window.jQuery(document).on(":passagedisplay", function () {
         &lt;&lt;button &quot;Exit to Menu&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;run FoodTruck.endTutorial()&gt;&gt;&lt;&lt;/button&gt;&gt;\
         &lt;&lt;button &quot;Assembly Station&quot; &quot;AssemblyStation&quot;&gt;&gt;&lt;&lt;run FoodTruck.startTutorialIngredients()&gt;&gt;&lt;&lt;/button&gt;&gt;\
     &lt;/div&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="DayTally" tags="" position="725,100" size="100,100">&lt;div class=&quot;phone day-tally-screen&quot;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="DayTally" tags="" position="850,100" size="100,100">&lt;div class=&quot;phone day-tally-screen&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;section class=&quot;day-tally-box&quot;&gt;\
         &lt;h2&gt;Customer Satisfaction&lt;/h2&gt;\
         &lt;p class=&quot;tally-stars&quot; aria-label=&quot;Customer satisfaction: $satisfactionScore out of 5 stars&quot;&gt;&lt;&lt;print FoodTruck.starRating($satisfactionScore)&gt;&gt;&lt;/p&gt;\
@@ -3117,7 +3428,8 @@ window.jQuery(document).on(":passagedisplay", function () {
             &lt;&lt;/if&gt;&gt;\
         &lt;/div&gt;\
     &lt;/section&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="AssemblyStation" tags="" position="850,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="AssemblyStation" tags="" position="975,100" size="100,100">&lt;div class=&quot;phone assembly-screen&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;div class=&quot;HUD&quot;&gt;\
         &lt;span&gt;&lt;strong&gt;Day:&lt;/strong&gt; $currentDay&lt;/span&gt; |\
         &lt;span&gt;&lt;strong&gt;Orders Left:&lt;/strong&gt; $numOrders&lt;/span&gt; |\
@@ -3160,7 +3472,8 @@ window.jQuery(document).on(":passagedisplay", function () {
         &lt;&lt;button &quot;Exit to Menu&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;run FoodTruck.endTutorial()&gt;&gt;&lt;&lt;/button&gt;&gt;\
         &lt;&lt;button &quot;Order Window&quot; &quot;TakeOrderScreen&quot;&gt;&gt;&lt;&lt;run FoodTruck.finishTutorialPrep()&gt;&gt;&lt;&lt;/button&gt;&gt;\
     &lt;/div&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="PrepareIngredient" tags="" position="975,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="PrepareIngredient" tags="" position="1100,100" size="100,100">&lt;div class=&quot;phone preparation-screen&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;div class=&quot;HUD&quot;&gt;\
         &lt;span&gt;&lt;strong&gt;Day:&lt;/strong&gt; $currentDay&lt;/span&gt; |\
         &lt;span&gt;&lt;strong&gt;Orders Left:&lt;/strong&gt; $numOrders&lt;/span&gt; |\
@@ -3169,10 +3482,19 @@ window.jQuery(document).on(":passagedisplay", function () {
     &lt;hr&gt;\
     &lt;&lt;activeTicket&gt;&gt;\
     &lt;&lt;if $pendingIngredient&gt;&gt;\
-        &lt;div class=&quot;ticket-box&quot;&gt;\
-            &lt;h3&gt;Prepare $pendingIngredient.name&lt;/h3&gt;\
+        &lt;div class=&quot;ticket-box preparation-summary&quot;&gt;\
+            &lt;h3&gt;Prepare $pendingIngredient.name:\
+                &lt;&lt;if $pendingMethod&gt;&gt;\
+                    &lt;&lt;if $pendingMethod.type === &quot;healthy&quot;&gt;&gt;\
+                        &lt;span class=&quot;cooking-method-type healthy&quot;&gt;Healthy choice!&lt;/span&gt;\
+                    &lt;&lt;else&gt;&gt;\
+                        &lt;span class=&quot;cooking-method-type unhealthy&quot;&gt;Unhealthy choice&lt;/span&gt;\
+                    &lt;&lt;/if&gt;&gt;\
+                &lt;&lt;/if&gt;&gt;\
+            &lt;/h3&gt;\
             &lt;&lt;if $pendingMethod&gt;&gt;\
-                &lt;p&gt;Method: $pendingMethod.label&lt;/p&gt;\
+                &lt;p style=&quot;margin-bottom: 8px;&quot;&gt;Method: $pendingMethod.label&lt;/p&gt;\
+                &lt;p class=&quot;preparation-reason&quot;&gt;$pendingMethod.reason&lt;/p&gt;\
             &lt;&lt;else&gt;&gt;\
                 &lt;p&gt;Choose a preparation method:&lt;/p&gt;\
             &lt;&lt;/if&gt;&gt;\
@@ -3183,11 +3505,14 @@ window.jQuery(document).on(":passagedisplay", function () {
                 &lt;&lt;button `FoodTruck.methodLabel($methodOrder[1], 1)` &quot;PrepareIngredient&quot;&gt;&gt;&lt;&lt;run FoodTruck.chooseMethod($methodOrder[1])&gt;&gt;&lt;&lt;/button&gt;&gt;\
             &lt;/div&gt;\
         &lt;&lt;else&gt;&gt;\
-            &lt;div class=&quot;prep-feedback &lt;&lt;if $pendingMethod.type === &#39;healthy&#39;&gt;&gt;healthy&lt;&lt;else&gt;&gt;unhealthy&lt;&lt;/if&gt;&gt;&quot; role=&quot;note&quot;&gt;\
-                &lt;strong&gt;&lt;&lt;if $pendingMethod.type === &quot;healthy&quot;&gt;&gt;Healthy choice!&lt;&lt;else&gt;&gt;Unhealthy choice&lt;&lt;/if&gt;&gt;&lt;/strong&gt;\
-                &lt;p&gt;$pendingMethod.reason&lt;/p&gt;\
+            &lt;div id=&quot;prep-action&quot; class=&quot;prep-action&quot;&gt;\
+                &lt;p class=&quot;prep-action-label&quot;&gt;&lt;/p&gt;\
+                &lt;button type=&quot;button&quot; class=&quot;prep-action-pad&quot;&gt;\
+                    &lt;img class=&quot;prep-action-background&quot; src=&quot;../../img/diet/CuttingBoard.webp&quot; width=&quot;660&quot; height=&quot;434&quot; alt=&quot;&quot; decoding=&quot;async&quot;&gt;\
+                    &lt;span class=&quot;prep-action-icon&quot;&gt;&lt;/span&gt;\
+                &lt;/button&gt;\
+                &lt;div class=&quot;prep-action-progress&quot;&gt;&lt;div class=&quot;prep-action-fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;\
             &lt;/div&gt;\
-            &lt;div id=&quot;prep-action&quot; class=&quot;prep-action&quot;&gt;&lt;/div&gt;\
             &lt;div class=&quot;action-button&quot;&gt;\
                 &lt;button type=&quot;button&quot; id=&quot;prep-continue&quot; disabled&gt;Continue to Cooking&lt;/button&gt;\
             &lt;/div&gt;\
@@ -3198,8 +3523,9 @@ window.jQuery(document).on(":passagedisplay", function () {
     &lt;div class=&quot;passage-nav&quot;&gt;\
         &lt;&lt;button &quot;Assembly Station&quot; &quot;AssemblyStation&quot;&gt;&gt;&lt;&lt;run FoodTruck.returnToAssembly()&gt;&gt;&lt;&lt;/button&gt;&gt;\
     &lt;/div&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="CookingMinigame" tags="" position="1100,100" size="100,100">&lt;&lt;run FoodTruck.updateCookingMarkerSpeed()&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="CookingMinigame" tags="" position="1225,100" size="100,100">&lt;&lt;run FoodTruck.updateCookingMarkerSpeed()&gt;&gt;\
 &lt;div class=&quot;phone&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;div class=&quot;HUD&quot;&gt;\
         &lt;span&gt;&lt;strong&gt;Day:&lt;/strong&gt; $currentDay&lt;/span&gt; |\
         &lt;span&gt;&lt;strong&gt;Orders Left:&lt;/strong&gt; $numOrders&lt;/span&gt; |\
@@ -3239,7 +3565,8 @@ window.jQuery(document).on(":passagedisplay", function () {
     &lt;div class=&quot;passage-nav&quot;&gt;\
         &lt;&lt;button &quot;Assembly Station&quot; &quot;AssemblyStation&quot;&gt;&gt;&lt;&lt;run FoodTruck.returnToAssembly()&gt;&gt;&lt;&lt;/button&gt;&gt;\
     &lt;/div&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="CookingResult" tags="" position="1225,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="CookingResult" tags="" position="100,225" size="100,100">&lt;div class=&quot;phone&quot;&gt;\
+    &lt;&lt;phoneBackground&gt;&gt;\
     &lt;div class=&quot;HUD&quot;&gt;\
         &lt;span&gt;&lt;strong&gt;Day:&lt;/strong&gt; $currentDay&lt;/span&gt; |\
         &lt;span&gt;&lt;strong&gt;Orders Left:&lt;/strong&gt; $numOrders&lt;/span&gt; |\
@@ -3248,11 +3575,19 @@ window.jQuery(document).on(":passagedisplay", function () {
     &lt;hr&gt;\
     &lt;&lt;if $cookingResult&gt;&gt;\
         &lt;div class=&quot;cooking-result-box&quot;&gt;\
-            &lt;h2 class=&quot;cooking-doneness&quot;&gt;$cookingResult.doneness!&lt;/h2&gt;\
+            &lt;&lt;if $cookingResult.doneness === &quot;Raw&quot;&gt;&gt;\
+                &lt;h2 class=&quot;cooking-doneness raw&quot;&gt;Cooked $cookingResult.doneness...&lt;/h2&gt;\
+            &lt;&lt;elseif $cookingResult.doneness === &quot;Perfect&quot;&gt;&gt;\
+                &lt;h2 class=&quot;cooking-doneness perfect&quot;&gt;Cooked $cookingResult.doneness!&lt;/h2&gt;\
+            &lt;&lt;else&gt;&gt;\
+                &lt;h2 class=&quot;cooking-doneness overcooked&quot;&gt;$cookingResult.doneness...&lt;/h2&gt;\
+            &lt;&lt;/if&gt;&gt;\
             &lt;div class=&quot;cooking-ingredient&quot; role=&quot;img&quot; aria-label=&quot;$cookingResult.ingredient&quot;&gt;&lt;&lt;print $pendingIngredient.img&gt;&gt;&lt;/div&gt;\
-            &lt;p class=&quot;cooking-method-type &lt;&lt;if $cookingResult.healthy&gt;&gt;healthy&lt;&lt;else&gt;&gt;unhealthy&lt;&lt;/if&gt;&gt;&quot;&gt;\
-                &lt;&lt;if $cookingResult.healthy&gt;&gt;Healthy&lt;&lt;else&gt;&gt;Unhealthy&lt;&lt;/if&gt;&gt;\
-            &lt;/p&gt;\
+            &lt;&lt;if $cookingResult.healthy&gt;&gt;\
+                &lt;p class=&quot;cooking-method-type healthy&quot;&gt;Healthy&lt;/p&gt;\
+            &lt;&lt;else&gt;&gt;\
+                &lt;p class=&quot;cooking-method-type unhealthy&quot;&gt;Unhealthy&lt;/p&gt;\
+            &lt;&lt;/if&gt;&gt;\
             &lt;p class=&quot;cooking-preparation&quot;&gt;Preparation method: $cookingResult.method&lt;/p&gt;\
         &lt;/div&gt;\
     &lt;&lt;else&gt;&gt;\

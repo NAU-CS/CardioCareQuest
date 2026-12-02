@@ -130,24 +130,45 @@ body {
   box-shadow: 0 8px 30px rgba(0,0,0,0.18);
   color: white;
   position: relative;
-  min-height: 660px;
+
   height: 660px;
-  max-height: 100px;
+  min-height: 660px;
   width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
+
   font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.fancyButton {
+  padding: 5px;
+  border-radius: 8px;
+  background-color: cornsilk;
+  color: black;
+}
+
+.flButton {
+  position: absolute;
+  bottom: 8%;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: cornsilk;
+  color: black;
 }
 
 .library {
   display: grid;
   grid-template-columns: auto auto auto auto ;
-  gap: 18px;
-  max-width: 300px;
-  margin: 5% -2%;
+  gap: 6.5%;
+  max-width: 100%;
+  margin: 5%;
+  position: absolute;
+  left: 0%;
+
 }
 
 .library button{ 
-  border-radius:12px;
+  border-radius: 12%;
   background: snow;
   border: 2px solid darkgrey;
 }
@@ -182,10 +203,6 @@ body {
   object-fit: contain;
 }
 
-.flButton {
-  position: absolute;
-  bottom: 4%;
-}
 
 .fidgetInterface {
   background: snow;
@@ -193,8 +210,10 @@ body {
   border: 1px solid black;
   padding: 8px;
   padding-left: 13px;
-  align-content: center;
+  width: 100%;
+  box-sizing: border-box;
   text-align: center;
+  overflow: hidden;
 }
 
 /*Drums */
@@ -231,7 +250,7 @@ body {
   border-radius: 50%;
   width: 136px;
   height: 135px;
-  top: 47%;
+  top: 40%;
   left: 30%;
 }
 
@@ -241,8 +260,8 @@ body {
   border-radius: 50%;
   width: 70px;
   height: 70px;
-  top: 46%;
-  left: 12.5%;
+  top: 39%;
+  left: 15%;
 }
 
 /* Hi-Hat (Top Left) */
@@ -251,7 +270,7 @@ body {
   border-radius: 50%;
   width: 75px;
   height: 75px;
-  top: 35%;
+  top: 29%;
   left: 17%;
 }
 
@@ -261,7 +280,7 @@ body {
   border-radius: 50%;
   width: 60px;
   height: 60px;
-  top: 38%;
+  top: 32%;
   left: 36%;
 }
 
@@ -271,7 +290,7 @@ body {
   border-radius: 50%;
   width: 75px;
   height: 75px;
-  top: 37%;
+  top: 31%;
   left: 50.5%;
 }
 
@@ -281,8 +300,8 @@ body {
   border-radius: 50%;
   width: 100px;
   height: 100px;
-  top: 43%;
-  left: 65%;
+  top: 38%;
+  left: 60%;
 }
 
 /* Crash Cymbal (Top Right) */
@@ -291,16 +310,69 @@ body {
   border-radius: 50%;
   width: 75px;
   height: 75px;
-  top: 32%;
+  top: 29%;
   left: 67%;
 }
 
 /*Bubble Wrap */
 .bubble {
-  border-radius: 32px;
-  min-width: 25px;
-  min-height: 25px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   touch-action: none;
+}
+
+
+.bubble:hover {
+  background-color: transparent;
+  border: none;
+}
+
+.bubble:focus {
+  background-color: transparent;
+  border: none;
+}
+
+.bubble:active {
+  background-color: transparent;
+  border: none;
+}
+
+.bubble:target {
+  background-color: transparent;
+  border: none;
+}
+
+.bubble:focus-visible {
+  background-color: transparent;
+  border: none;
+}
+
+.bubbleImg {
+  border-radius: 32px;
+  transform: scale(1.05);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.grow-fade {
+    animation: growFade .25s ease-out forwards;
+}
+
+@keyframes growFade {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
 }
 
 /*Light Switch */
@@ -309,10 +381,18 @@ body {
   border: none;
   width: 100%; 
   height: 100%; 
-  aspect-ratio: 1;
   display: grid;
   place-items: center;     /* Centers both horizontally and vertically */
+  
+}
 
+.switchImg {
+  height: 60%;
+  display: inline;
+  position:absolute;
+  aspect-ratio: 1/1.5;
+  margin-left: auto;
+  margin-right: auto;
   
 }
 
@@ -341,16 +421,6 @@ body {
   border: none;
 }
 
-.switchImg {
-  width: 58%;
-  height: 58%;
-  display: inline;
-  position:absolute;
-  left: auto;
-  margin-left: auto;
-  margin-right: auto;
-  
-}
 
 /*Control Panel */
 
@@ -433,7 +503,7 @@ body {
 
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "script.js" */
 setup.prevRand = -1
-setup.currentFidget = "switch"
+setup.currentFidget = "bubbleWrap"
 
 setup.isMouseDown = false;
 setup.light = [0, 0, 0, 0]
@@ -463,16 +533,19 @@ setup.bubbleRespond = function bubbleRespond(obj) {
 	}
 
 	let random = setup.prevRand;
+	let img = obj.children[0];
 
 	do {
 		random = Math.floor(Math.random() * 7) + 1;
 	} while (random == setup.prevRand);
 
 	setup.prevRand = random;
-
 	SimpleAudio.select(`bub${random}`).play();
 
-	obj.style.backgroundColor = "white";
+	img.classList.add("grow-fade");
+	// random = Math.floor(Math.random() * 4) + 1;
+	// img.setAttribute('src', `../../img/measurement/bubblePopped${random}.png`);
+
 	obj.id = "popped";
 }
 
@@ -566,25 +639,60 @@ setup.populateFidget = function populateFidget() {
 	let desc = document.getElementById("desc");
 	container.replaceChildren();
 	postContainer.replaceChildren();
+	container.style.height = ''
 	container.style.backgroundColor = 'snow'
 	container.style.border = '1px solid black'
 	switch (setup.currentFidget) {
 		case "bubbleWrap":
 			blankSpace.style.height = '0px'
 			fidgetLabel.textContent = "Bubble Wrap"
+			container.style.height = '50vh'
 			desc.textContent = "Pop the bubbles"
-			/*Do math here based on size of screen to know how many bubbles to make */
-			for (let i = 0; i < (13 * 12); i++) {
-				let newButton = document.createElement('button');
-				newButton.id = "notPopped"
-				newButton.classList.add("bubble");
-				container.appendChild(newButton);
-			}
+
+			requestAnimationFrame(() => {
+				// Get the available container dimensions
+				const containerWidth = container.clientWidth
+					- parseFloat(getComputedStyle(container).paddingLeft)
+					- parseFloat(getComputedStyle(container).paddingRight);
+
+				const containerHeight = container.clientHeight
+					- parseFloat(getComputedStyle(container).paddingTop)
+					- parseFloat(getComputedStyle(container).paddingBottom);
+
+				console.log("Width:", containerWidth);
+				console.log("Height:", containerHeight);
+
+				// Approximate dimensions of each bubble
+				const bubbleSize = 25;
+
+				const columns = Math.floor(containerWidth / bubbleSize);
+				const rows = Math.floor(containerHeight / bubbleSize);
+
+				container.style.display = 'grid';
+				container.style.gridTemplateColumns = `repeat(${columns}, ${bubbleSize}px)`;
+				container.style.gridTemplateRows = `repeat(${rows}, ${bubbleSize}px)`;
+				container.style.justifyContent = 'center';
+				container.style.alignContent = 'start';
+				container.style.gap = '0px';
+
+
+				for (let i = 0; i < columns * rows; i++) {
+					let newButton = document.createElement('button');
+					newButton.id = "notPopped";
+					newButton.classList.add("bubble");
+
+					let newImg = document.createElement('img');
+					newImg.classList.add("bubbleImg");
+					newImg.src = "../../img/measurement/bubble.png";
+
+					newButton.appendChild(newImg);
+					container.appendChild(newButton);
+				}
+			});
 
 			// Start popping bubbles when the user touches/clicks one
 			container.onpointerdown = (event) => {
 				let bubble = event.target.closest(".bubble");
-
 				if (!bubble) return;
 
 				setup.isPointerDown = true;
@@ -602,6 +710,7 @@ setup.populateFidget = function populateFidget() {
 
 				bubble = bubble?.closest(".bubble");
 
+
 				if (bubble && container.contains(bubble)) {
 					setup.bubbleRespond(bubble);
 				}
@@ -609,7 +718,7 @@ setup.populateFidget = function populateFidget() {
 
 			let refreshButton = document.createElement('button');
 			refreshButton.addEventListener('click', () => setup.populateFidget(setup.currentFidget));
-			refreshButton.classList.add("refreshButton");
+			refreshButton.classList.add("fancyButton");
 			refreshButton.textContent = "Refresh Bubble Wrap"
 			postContainer.appendChild(refreshButton);
 			break;
@@ -617,7 +726,7 @@ setup.populateFidget = function populateFidget() {
 		case "switch":
 			blankSpace.style.height = '0%'
 			blankSpace.style.display = 'hidden'
-			container.style.height = '72%'
+			container.style.height = '65%'
 			container.style.backgroundColor = "transparent"
 			container.style.border = "none"
 			fidgetLabel.textContent = "Light Switch"
@@ -863,22 +972,24 @@ setup.lightColors = {
 
 }</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;run setInterval(setup.updateTimer, 1000)&gt;&gt;
 &lt;&lt;=setup.formattedTime = &quot;02:00&quot;&gt;&gt;
-&lt;&lt;run  
+/* &lt;&lt;run  
   Dialog.setup(&quot;Important Reminder&quot;, &quot;reminderPopup&quot;);
-  Dialog.wiki(`Reminder:\n
-  This game is meant to relax you before you take your blood pressure measurement to get the best reading.\n
-  Please make sure to play the game with the hand that you are NOT going to use for taking your measurement.\n
-  Keep your other hand open, relax, and take calming breaths.`);
-  Dialog.open();&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Home" tags="" position="225,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Time Spent: &lt;span id=&quot;timer&quot;&gt;&lt;&lt;=setup.formattedTime&gt;&gt;&lt;/span&gt;
+  Dialog.wiki(`
+  Welcome to While You Wait!\n
+  This game is meant to help you relax before you take your blood pressure measurement. Relaxing is important as it makes sure your reading is accurate.\n
+  Please make sure to play the game with the hand of the arm that you are NOT going to use for taking your measurement.\n
+  With your other arm, keep it relaxed and have the hand open, and take calming breaths throughout the game.\n
+  We suggest you wait 2 minutes before taking your measurement, but feel free to do so at any time.\n
+  Enjoy!
+  `);
+  Dialog.open();&gt;&gt;  */</tw-passagedata><tw-passagedata pid="2" name="Home" tags="" position="225,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Time Spent: &lt;span id=&quot;timer&quot;&gt;&lt;&lt;=setup.formattedTime&gt;&gt;&lt;/span&gt;
 &lt;span id=&quot;currentFidget&quot;&gt;Switch&lt;/span&gt;
-&lt;div id=&quot;blankSpace&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;blankSpace&quot;&gt;&lt;/div&gt;\
 &lt;div class=&quot;fidgetInterface&quot; id=&quot;container&quot;&gt;&lt;/div&gt;\
 &lt;div class=&quot;desc&quot; id=&quot;desc&quot;&gt;&lt;/div&gt;\
 &lt;div class=&quot;options&quot; id=&quot;postContainer&quot;&gt;&lt;/div&gt;
   &lt;&lt;done&gt;&gt;&lt;&lt;run setup.populateFidget()&gt;&gt;&lt;&lt;/done&gt;&gt;
-  &lt;div class=&quot;flButton&quot;&gt; 
-    &lt;&lt;button &quot;Fidget Library&quot; &quot;Fidget Library&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
-  &lt;/div&gt;
+  &lt;button data-passage=&quot;Fidget Library&quot; class=&quot;flButton&quot;&gt;Return&lt;/button&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Fidget Library" tags="" position="350,100" size="100,100">&lt;div class=&quot;phone&quot;&gt;Fidget Library
 Time Spent: &lt;span id=&quot;timer&quot;&gt;&lt;&lt;=setup.formattedTime&gt;&gt;&lt;/span&gt;
   &lt;div class=&quot;library&quot;&gt;
