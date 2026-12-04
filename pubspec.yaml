@@ -100,6 +100,8 @@ flutter:
     - img/measurement/
     - img/exercise/
     - img/diet/
+    - img/general/
+    - img/education/
     # Twine source for the short intro story shown before each factor's games.
     # Loaded at runtime and spliced into custom_game_template.html.
     - assets/game-src/intro/

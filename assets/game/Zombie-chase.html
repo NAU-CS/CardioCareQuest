@@ -135,6 +135,7 @@ body {
   width: 100%;
   max-width: 100%;
   font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-bottom: calc(2em + env(safe-area-inset-bottom, 0px));
 }
 
 .navigation {
@@ -359,6 +360,7 @@ img {
   padding-right: 25px;
 
 }
+
 
 .extra {
   display: grid;
@@ -1039,7 +1041,7 @@ window.GameData = {
           &lt;&lt;button &quot;Easy&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;easy&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;
           &lt;&lt;button &quot;Medium&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;med&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;
           &lt;&lt;button &quot;Hard&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;hard&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;
-          &lt;&lt;button &quot;Impossible&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;impossible&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;\
+          /*THIS BUTTON IS FOR TESTING LOSING &lt;&lt;button &quot;Impossible&quot; &quot;Chase&quot;&gt;&gt;&lt;&lt;run setup.setMode(&#39;impossible&#39;)&gt;&gt;&lt;&lt;/button&gt;&gt;*/\
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;&lt;done&gt;&gt;&lt;&lt;run setup.updateTotalDistance()&gt;&gt;&lt;&lt;/done&gt;&gt;
@@ -1058,8 +1060,8 @@ window.GameData = {
   &lt;/video&gt;\
   &lt;div class=&quot;progress-container totalBar&quot; id=&quot;bar&quot;&gt;&lt;div class=&quot;progress-fill totalBarFill&quot;&gt; &lt;/div&gt;&lt;/div&gt;\
   &lt;span id=&quot;zombieDist&quot;&gt;&lt;/span&gt;
-  &lt;span id=&quot;yourDist&quot;&gt;You&#39;ve Walked &lt;&lt;=setup.totalWalked&gt;&gt; Steps!&lt;/span&gt;\
-  &lt;span id=&quot;zombieCnt&quot;&gt;&lt;/span&gt;&lt;div class=&quot;mainTab&quot;&gt;  &lt;&lt;button &quot;Run!&quot; &gt;&gt; &lt;&lt;run setup.incZombieDist(1)&gt;&gt;&lt;&lt;/button&gt;&gt; \
+  &lt;span id=&quot;yourDist&quot;&gt;You&#39;ve Walked &lt;&lt;=setup.totalWalked&gt;&gt; Steps!&lt;/span&gt;
+  &lt;span id=&quot;zombieCnt&quot;&gt;&lt;/span&gt;&lt;div class=&quot;mainTab&quot;&gt; /* &lt;&lt;button &quot;Run!&quot; &gt;&gt; &lt;&lt;run setup.incZombieDist(1)&gt;&gt;&lt;&lt;/button&gt;&gt;*/ \
   &lt;div class=&quot;extras&quot; id=&quot;extras&quot;&gt;Extras&lt;/div&gt;\
   &lt;button data-passage=&quot;Home&quot; id=&quot;returnButton&quot; class=&quot;return&quot; onclick=&quot;SugarCube.setup.stopChase()&quot;&gt;Return&lt;/button&gt;
   &lt;&lt;done&gt;&gt;&lt;&lt;run setup.startChase() &gt;&gt;&lt;&lt;/done&gt;&gt;
